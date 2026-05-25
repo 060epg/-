@@ -1,0 +1,107 @@
+:root {
+    --primary-color: #4a90e2;
+    --child-color: #ff9800;
+    --parent-color: #4caf50;
+    --danger-color: #e74c3c;
+    --bg-color: #f5f7fa;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+/* 登入畫面樣式 */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+.login-card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+}
+.btn-login {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* 主畫面樣式 */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+header h1 { margin: 0; font-size: 1.4rem; color: var(--primary-color); }
+header p { margin: 5px 0 0 0; color: #666; font-size: 0.9rem; }
+
+.btn-logout { background: #95a5a6; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; }
+
+main { max-width: 800px; margin: 0 auto; }
+.card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 20px; }
+
+.dashboard-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+.balance-display { font-size: 2.2rem; font-weight: bold; margin-top: 10px; }
+
+.alert-banner {
+    background-color: var(--danger-color);
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 15px;
+    font-weight: bold;
+    animation: blink 1.5s infinite;
+}
+@keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+
+.form-group { margin-bottom: 15px; display: flex; flex-direction: column; }
+.form-group label { margin-bottom: 5px; font-weight: bold; font-size: 0.9rem; }
+.form-group input, .form-group select { padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; }
+
+.form-group-inline { margin-bottom: 12px; display: flex; align-items: center; }
+.form-group-inline label { width: 160px; font-weight: bold; }
+.form-group-inline input { padding: 8px; border-radius: 5px; border: 1px solid #ddd; flex: 1; }
+
+.btn-submit { background-color: var(--child-color); color: white; border: none; padding: 12px; width: 100%; border-radius: 5px; font-size: 1rem; cursor: pointer; font-weight: bold; }
+.btn-save { background-color: var(--parent-color); color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+
+.hidden { display: none !important; }
+
+/* 列表設計 */
+.log-list { list-style: none; padding: 0; margin: 0; }
+.log-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-bottom: 1px solid #eee; }
+.log-item small { color: #999; display: block; margin-top: 3px; }
+
+.badge { padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; }
+.badge.pending { background-color: #ffeaa7; color: #d63031; }
+.badge.approved { background-color: #badc58; color: #6ab04c; }
+.badge.rejected { background-color: #ff7675; color: white; }
+
+.btn-approve { background: #2ecc71; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; margin-right: 5px; font-weight: bold; }
+.btn-reject { background: #e74c3c; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; }

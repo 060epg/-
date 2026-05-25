@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雲端親子記帳通</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="loginScreen" class="login-container">
+        <div class="login-card">
+            <h2>👨‍👩‍👧‍👦 雲端親子記帳 登入</h2>
+            <div class="form-group">
+                <label>家庭代號 (自行設定，相同代號即同步)：</label>
+                <input type="text" id="loginFamilyId" placeholder="例如：smith2026" required>
+            </div>
+            <div class="form-group">
+                <label>您的稱呼：</label>
+                <input type="text" id="loginUsername" placeholder="例如：小明、媽媽" required>
+            </div>
+            <div class="form-group">
+                <label>身分選擇：</label>
+                <select id="loginRole">
+                    <option value="child">小孩 (能記帳、看歷史)</option>
+                    <option value="parent">家長 (能審核、調額度、看歷史)</option>
+                </select>
+            </div>
+            <button onclick="handleLogin()" class="btn-login">進入系統</button>
+        </div>
+    </div>
+
+    <div id="mainScreen" class="hidden">
+        <header>
+            <div>
+                <h1 id="welcomeText">歡迎使用</h1>
+                <p id="userInfoDisplay"></p>
+            </div>
+            <button onclick="handleLogout()" class="btn-logout">登出</button>
+        </header>
+
+        <main>
+            <section class="dashboard-card">
+                <h2>雲端帳戶餘額</h2>
+                <div class="balance-display">
+                    剩餘零用錢：$<span id="balanceAmount">0</span>
+                </div>
+                <div id="lowBalanceAlert" class="alert-banner hidden">
+                    ⚠️ 警告：零用錢已低於警戒門檻！請節約花費！
+                </div>
+            </section>
+
+            <section id="childSection" class="view-section hidden">
+                <div class="card">
+                    <h3>新增記帳項目</h3>
+                    <form id="transactionForm">
+                        <div class="form-group">
+                            <label>金額：</label>
+                            <input type="number" id="amount" required min="1" placeholder="請輸入金額">
+                        </div>
+                        <div class="form-group">
+                            <label>類別：</label>
+                            <select id="category">
+                                <option value="餐飲">餐飲</option>
+                                <option value="文具">文具</option>
+                                <option value="娛樂">娛樂</option>
+                                <option value="交通">交通</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>備註：</label>
+                            <input type="text" id="note" placeholder="例如：買筆記本">
+                        </div>
+                        <button type="submit" class="btn-submit">送出申請（等待父母審核）</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3>我的記帳歷史紀錄</h3>
+                    <ul id="childLogList" class="log-list"></ul>
+                </div>
+            </section>
+
+            <section id="parentSection" class="view-section hidden">
+                <div class="card parent-settings">
+                    <h3>家長雲端控制台 (設定門檻)</h3>
+                    <div class="form-group-inline">
+                        <label>發放/調整零用錢：</label>
+                        <input type="number" id="setBalanceInput">
+                    </div>
+                    <div class="form-group-inline">
+                        <label>設定低額警告門檻：</label>
+                        <input type="number" id="setThresholdInput">
+                    </div>
+                    <button onclick="saveParentSettings()" class="btn-save">更新雲端設定</button>
+                </div>
+
+                <div class="card">
+                    <h3>待審核的花費申請 ⏳ (即時更新)</h3>
+                    <ul id="parentPendingList" class="log-list"></ul>
+                </div>
+
+                <div class="card">
+                    <h3>所有歷史帳目明細</h3>
+                    <ul id="parentHistoryList" class="log-list"></ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
